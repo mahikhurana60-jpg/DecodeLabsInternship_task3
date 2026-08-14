@@ -1,0 +1,36 @@
+def calculate_similarity(user_preferences, movie_genres):
+    user_preferences = set(user_preferences)
+    movie_genres = set(movie_genres)
+
+    common = user_preferences.intersection(movie_genres)
+
+    if len(user_preferences) == 0:
+        return 0
+
+    similarity = (len(common) / len(user_preferences)) * 100
+
+    return similarity
+
+
+def get_recommendations(user_preferences, movies):
+
+    recommendations = []
+
+    for movie in movies:
+        score = calculate_similarity(
+            user_preferences,
+            movie["genres"]
+        )
+
+        if score > 0:
+            recommendations.append({
+                "title": movie["title"],
+                "score": score
+            })
+
+    recommendations.sort(
+        key=lambda x: x["score"],
+        reverse=True
+    )
+
+    return recommendations
